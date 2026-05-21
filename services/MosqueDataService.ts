@@ -22,24 +22,42 @@ import { configurationDefaults } from '@/config/ConfigurationDefaults'
 import { unflattenObject } from "@/lib/unflattenObject"
 import { isSheetsClientEnabled } from "@/services/GoogleSheetsUtil"
 import { dtLocale, dtNowLocale } from "@/lib/datetimeUtils"
+import { getLocalMosqueData } from "@/services/LocalMosqueDataService"
 
 
-const MOSQUE_API_ENDPOINT = process.env.MOSQUE_API_ENDPOINT ?? ''
+const MOSQUE_API_ENDPOINT = process.env.MOSQUE_API_ENDPOINT?.trim() ?? ''
 const DAY_FOR_UPCOMING = parseInt(process.env?.UPCOMING_PRAYER_DAY ?? '3')
 const useSheetsClient = isSheetsClientEnabled()
+
+function shouldUseLocalMosqueData() {
+  return (
+    MOSQUE_API_ENDPOINT === ''
+    || MOSQUE_API_ENDPOINT === 'local'
+    || MOSQUE_API_ENDPOINT.startsWith('/')
+  )
+}
 
 export async function getMosqueData (): Promise<MosqueData> {
   if (useSheetsClient) {
     return await sheetsGetMosqueData()
+  } else if (shouldUseLocalMosqueData()) {
+    return getLocalMosqueData()
   } else {
     const response = await fetch(MOSQUE_API_ENDPOINT, {
       next: { revalidate: 30 },
     })
 
+    if (!response.ok) {
+      throw new Error(
+        `Mosque API request failed: ${response.status} ${response.statusText}`,
+      )
+    }
+
     const data = await response.json()
 
-    // we do this so that the MosqueData type doesn't is strongly typed
-    data.config = unflattenObject(data.config)
+    if (data.config) {
+      data.config = unflattenObject(data.config)
+    }
 
     return data
   }

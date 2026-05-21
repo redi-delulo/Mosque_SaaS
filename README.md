@@ -146,6 +146,26 @@ https://codepen.io/DilwoarH/full/mdvOexr
 Note: You don't need to use our API endpoint, you can generate your own endpoint but please make sure it has all the
 required properties.
 
+### Use the built-in mosque data endpoint
+
+This app can also serve its own mosque data from the same deployment.
+
+1. Edit `app/api/example-mosque/example-mosque-api-response.json` and replace the sample metadata, Jummah times, prayer
+   times and config with your mosque's data.
+2. Keep this in your environment:
+
+```sh
+MOSQUE_API_ENDPOINT=local
+```
+
+3. The app will use that bundled data directly while building and will also expose it publicly at:
+
+```txt
+/api/mosque-data
+```
+
+If you prefer to host the data somewhere else, set `MOSQUE_API_ENDPOINT` to the full URL of your JSON/API endpoint.
+
 ### Step 4: Deploy your app
 
 We currently use Vercel (we found others not to work as well).
@@ -223,7 +243,7 @@ If you want to update your domain, you can do so by following the Vercel documen
 
 | KEY                         | VALUE                                                                            | DEFAULT                         | DESCRIPTION                                                                     |
 | --------------------------- | -------------------------------------------------------------------------------- | ------------------------------- | ------------------------------------------------------------------------------- |
-| MOSQUE_API_ENDPOINT         | https://api.mosque.tech/mosque-data/1o9dngtGJbfkFGZK_M7xdlo2PtRuQknGEQU3FxpiPVbg | REQUIRED - NO DEFAULT           | Data from Mosque API                                                            |
+| MOSQUE_API_ENDPOINT         | local or https://your-domain.com/api/mosque-data                                  | local                           | Data from bundled mosque data or an external Mosque API                         |
 | NEXT_PUBLIC_BLACKOUT_PERIOD | 13                                                                               | 13 minutes                      | How long your mosque screen dims / blacks out during congregation prayer        |
 | UPCOMING_PRAYER_DAY         | 3                                                                                | 3 upcoming days shown in slider | How many upcoming days it shows in the sliding section                          |
 | SLIDE_TRANSITION_TIME       | 7                                                                                | 7 seconds                       | How long each slide shows for in the sliding section                            |

@@ -1,5 +1,5 @@
-import EXAMPLE_MOSQUE_API_RESPONSE from "./example-mosque-api-response.json"
+import { getLocalMosqueData } from "@/services/LocalMosqueDataService"
 
-export async function GET(request: Request) {
-  return Response.json(EXAMPLE_MOSQUE_API_RESPONSE)
+export async function GET() {
+  return Response.json(getLocalMosqueData())
 }
