@@ -5,6 +5,14 @@
     "address": "82–92 Whitechapel Road, London E1 1JQ",
     "website": "eastlondonmosque.org.uk"
   },
+  "config": {
+    "announcement.date": "",
+    "announcement.start_time": "",
+    "announcement.end_time": "",
+    "announcement.message": "",
+    "announcement.car_reg_number": "",
+    "feature.announcement.enabled": "FALSE"
+  },
   "jummah_times": [
     { "label": "Jummah 1", "time": "13:00" },
     { "label": "Jummah 2", "time": "13:45" },
